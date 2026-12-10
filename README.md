@@ -16,6 +16,7 @@
 | [tiktok-performance-diagnosis](tiktok-performance-diagnosis/SKILL.md) | A TikTok account's videos don't get views or hold viewers: reads TikTok Studio per-post retention, diagnoses the cause, proposes 3 niche hooks, then verifies every suggestion against viral videos in Creator Search Insights and critiques each hook (three layers, anti-patterns) |
 | [cafe-photo-carousel](cafe-photo-carousel/SKILL.md) | Someone has photos or clips of a cafe or place and wants a TikTok/Instagram photo carousel in a proven viral style: checks whether the footage fits the style, asks before researching a better reference if it doesn't, then renders the slides for approval |
 | [narrated-shorts](narrated-shorts/SKILL.md) | Making or revising a narrated vertical (9:16) Short, Reel or TikTok explainer in HyperFrames, or feedback on a render says a scene is dead, jumps at a cut or looks like AI slop |
+| [ranking-video](ranking-video/SKILL.md) | Someone has a set of clips and a ranking list (top 5, top 6, any topic) and wants a 9:16 ranking short: checks the clips, studies a reference template, builds the video with a numbered list that fills in as items play, then writes the caption and three thumbnail options, and backs the files up to Drive |
 
 ## Install
 
@@ -31,6 +32,7 @@ ln -s ~/claude-skills/drafting-threads-overview ~/.claude/skills/drafting-thread
 ln -s ~/claude-skills/cafe-review-video ~/.claude/skills/cafe-review-video
 ln -s ~/claude-skills/tiktok-performance-diagnosis ~/.claude/skills/tiktok-performance-diagnosis
 ln -s ~/claude-skills/cafe-photo-carousel ~/.claude/skills/cafe-photo-carousel
+ln -s ~/claude-skills/ranking-video ~/.claude/skills/ranking-video
 ```
 
 Start a new Claude Code session; the skill then shows up in the skill list.
