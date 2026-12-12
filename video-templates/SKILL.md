@@ -1,9 +1,9 @@
 ---
 name: video-templates
 description: >
-  Catalog of every video template/look still in The Techno Hype repo (HyperFrames; OpenDesign for concept
-  boards only) and how to generate a new video from one. Use at the brief or scaffold step, when picking a
-  look, or when asked "template apa yang cocok", "pakai OpenDesign?", "bikin video baru dari template X",
+  Catalog of every video template/look still in The Techno Hype repo (HyperFrames) and how to generate a
+  new video from one. Use at the brief or scaffold step, when picking a
+  look, or when asked "template apa yang cocok", "bikin video baru dari template X",
   or which topic fits which style.
 ---
 
@@ -64,7 +64,6 @@ Old videos are not re-rendered.
 | Built on real geodata or charts (#BedahIsu)? | **H2** |
 | Number-heavy A vs B, stat panels? | **H3** (or H4 with stat beats) |
 | Product or price video with a phone hero? | **H6 Paper Duel** (swap the "FOTO PRODUK" box for the official render); number-heavy: H3 |
-| The look itself is still open: you want 2-3 concepts to choose from? | **OpenDesign** first, then build in HyperFrames |
 | Cafe or place review from Adi's own footage (personal account)? | None: [cafe review template](../../../docs/cafe-review-template.md) |
 | Photo slideshow, carousel or flyer 1080x1350 | none: `/flyer-carousel`, starter `carousels/_flyer-starter/carousel.html` |
 
@@ -72,10 +71,6 @@ A hand-written HyperFrames project is one `build.mjs` that writes `index.html` w
 timeline. It reads the voice (`public/videos/<slug>/voice.<v>.mp3`) and words
 (`src/videos/<slug>/data/words.<v>.json`). Each variant is its own build + render (`node build.mjs <variant>`,
 `--thumb` for the thumbnail). Shared: `scripts/hyperframes/logo-outro.mjs`, `brand.json`.
-
-**OpenDesign** is not a final renderer in this repo. Concept boards (`iklan-muncul-hp-android`, boards A/B/C)
-were its main use; as a template source it gave "Vignelli" for `galaxy-a18-vs-a08`. Prompts and checklist:
-`docs/opendesign-prompt-template.md`.
 
 ## 2. Template catalog
 
@@ -138,36 +133,12 @@ Every Short is 1080x1920 at 30 fps and ends with the 2 s black logo card.
   karhutla, internet coverage, price per province, election-style splits.
 - **Note:** no `package.json`; it ran with `npm exec hyperframes@0.8.161`.
 
-### H3 · Vignelli Swiss grid — OpenDesign template → HyperFrames — ref `hyperframes/galaxy-a18-vs-a08/` + `src/videos/galaxy-a18-vs-a08/OPENDESIGN-PROMPT.md`
+### H3 · Vignelli Swiss grid — HyperFrames — ref `hyperframes/galaxy-a18-vs-a08/`
 - **Look (pre-Unvibe, re-skin before reuse):** Swiss grid, curtain wipes, side bars, giant-number stat panels, expo eases; re-skinned to
   Clean Lab. Main composition + `compositions/overlays.html` + `compositions/captions.html`.
 - **Cocok:** number-heavy comparisons and spec stats (battery mAh, price gaps), an S2 alternative
   to R4.
-- **Status:** TEST preview only (`videos/galaxy-a18-vs-a08/*opendesign-preview*`).
-
-### 2b. OpenDesign catalog: what fits this channel
-
-Checked 22 Oct 2026 with `list_plugins` / `list_skills` (465 plugins, 169 skills). Only **Vignelli**,
-**Play Mode** and **WeRead year-in-review** are native 9:16; the other `video-template-frame-*` are 16:9
-presentation frames and need "recompose for 1080x1920" in the prompt.
-
-| OpenDesign template / skill | Use it for | Lands in |
-| --- | --- | --- |
-| Vignelli (`video-template-frame-vignelli`) | number-heavy comparisons, stat panels | H3 |
-| Play Mode (`video-template-frame-play-mode`) | S3 tips: elastic pills and stickers, a motion reference | H4 |
-| Data Rollup (`video-template-frame-data-rollup`) | NUMBER-SLAM: battery, price gap count-up | any beat |
-| Decision Tree (`video-template-frame-decision-tree`) | S3 diagnosis ("iklannya muncul di mana?"), "HP mana buat kamu?" | H4 |
-| NYT Data Chart / NYT Graph (`video-template-frame-data-chart-nyt`, `-nyt-graph`) | #BedahIsu trends, bars per province | H2 |
-| Pentagram Stat (`video-template-frame-pentagram-stat`) | one big stat (benchmark, mAh) | any comparison beat |
-| Takram Organic (`video-template-frame-takram-organic`) | #TechAman "cara kerjanya" (SIM swap, OTP), #AIGampang | alternative to `/anatomy` |
-| `chat-motion-overlay` skill | S4 WhatsApp scam chats  | H1 |
-| Kinetic Type, Glitch Title | a hook or re-hook beat only, never a whole video | any |
-| Social Carousel, Xiaohongshu cards | concept reference for a carousel only | final build with `/flyer-carousel` |
-
-**Skip:** every Seedance/cinematic prompt template (generated photoreal people and products: AI label,
-paid mode, against "never generate a phone"); Light-Leak Cinema (16:9 letterbox); Bold Poster, Warm
-Grain, Build Minimal, Electric Studio (luxury presentation looks, off-brand); Logo Outro (we have
-`logo-outro.mjs`); macOS Notification (not Android); X/Reddit post cards unless the post is real and sourced.
+- **Status:** TEST preview only.
 
 ### Don't repeat
 - **poco-x8-pro** (built outside the repo, `~/Video Generation/poco-x8-pro/`): stock-style clips with
@@ -210,19 +181,6 @@ column to the brief table. Script, voice and `words.json` (CLAUDE.md steps 2-5) 
 5. Never edit `index.html`: it is generated.
 
 Skills: `hyperframes` (entry point), `hyperframes-core`, `hyperframes-animation`, `hyperframes-audio`. For the beats table and feedback loop use `narrated-shorts`.
-
-### OpenDesign (look still open, or an OpenDesign gallery template)
-1. Run the "Before the run" checklist in `docs/opendesign-prompt-template.md` (high-res assets,
-   design system off, fonts attached).
-2. Fill prompt A (concept board) or B (template build) from that doc and save it as
-   `src/videos/<slug>/OPENDESIGN-PROMPT.md`.
-3. Through the OpenDesign tools: `list_agents` → `collect_brief` → `start_run`; check the result with
-   `list_files` (a run can report `failed` after writing every file).
-4. **⏸ Adi picks a concept** (part of the brief checkpoint).
-5. Record the choice in `beats.md`, section "Design: Concept X (chosen <date>)", with what was
-   borrowed from the other boards (see `iklan-muncul-hp-android/beats.md`).
-6. Build the chosen look with the HyperFrames steps above. Don't ship an OpenDesign
-   render directly: it skips the variants, the retention gates and `videos/<slug>/` delivery.
 
 ## 5. Related docs
 - Modelling a video on another creator's video (reference Short/Reel): skill `mirror-video`.
