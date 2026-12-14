@@ -12,7 +12,7 @@ Read the project's own instruction files first (CLAUDE.md, project instructions,
 
 ## Template rules (read first)
 
-If the project has `claude/template-review-cafe.md`, read it before anything else; where it differs from this skill, the doc wins (it carries the latest insight data and targets). If there is a handoff doc for this video, re-read it right before rendering: it may have been revised during the day. Core rules (v2, 30 Nov 2026):
+If the project has `docs/cafe-review-template.md`, read it before anything else; where it differs from this skill, the doc wins (it carries the latest insight data and targets). If there is a handoff doc for this video, re-read it right before rendering: it may have been revised during the day. Core rules (v2, 30 Nov 2026):
 - Frame 0 is moving video that shows the reason to visit, and what the title claims must be visible in that frame. A 3–5 word title, one claim, no fade, placed at the top (the play button covers the centre), small place name, series label pill.
 - Seconds 0–6 are all video, no still photos (not yet tested). All reasons to visit finish before 7 s; price or promo appears before 10 s.
 - 20–25 s total (default ≈21 s), no dip-to-black in the first 7 s.
